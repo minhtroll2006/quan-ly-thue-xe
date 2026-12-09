@@ -1,0 +1,510 @@
+{
+ "meta": {
+  "installmentTitle": "Trả góp xe Demo Cruiser (phần của bạn)",
+  "installmentNote": "Dữ liệu mẫu: một chiếc xe mua trả góp $2,400, góp chung 50/50 với một người bạn, mỗi tuần bạn trả $45."
+ },
+ "bikes": [
+  {
+   "id": "bike-a",
+   "buyDate": "2026-08-01",
+   "kind": "Xe đạp điện",
+   "name": "Xe mẫu A",
+   "note": "",
+   "price": 1200,
+   "rate": 55,
+   "status": "Trống"
+  },
+  {
+   "id": "bike-b",
+   "buyDate": "2026-08-15",
+   "kind": "Xe đạp điện",
+   "name": "Xe mẫu B (20”)",
+   "note": "",
+   "price": 1800,
+   "rate": 60,
+   "status": "Trống"
+  },
+  {
+   "id": "bike-c",
+   "buyDate": "2026-10-01",
+   "kind": "Xe đạp điện",
+   "name": "Xe mẫu C (16”)",
+   "note": "Giá linh hoạt",
+   "price": 1600,
+   "rate": 60,
+   "status": "Trống"
+  },
+  {
+   "id": "demo",
+   "buyDate": "2026-09-01",
+   "kind": "Xe điện, góp chung 50/50",
+   "name": "Demo Cruiser",
+   "note": "Rent-to-own. Xem tab Trả góp.",
+   "price": 2400,
+   "rate": 0,
+   "rentable": false,
+   "status": "Không cho thuê"
+  }
+ ],
+ "customers": [
+  {
+   "id": "k1",
+   "active": true,
+   "bikeId": "bike-b",
+   "contact": "",
+   "deposit": 100,
+   "end": "",
+   "info": "Sinh viên",
+   "name": "Khách mẫu An",
+   "note": "",
+   "rate": 60,
+   "start": "2026-10-05",
+   "unit": "week"
+  },
+  {
+   "id": "k2",
+   "active": true,
+   "bikeId": "bike-c",
+   "contact": "",
+   "deposit": 0,
+   "end": "2026-12-31",
+   "info": "Sinh viên",
+   "name": "Khách mẫu Bình",
+   "note": "Thuê đến hết tháng 12",
+   "rate": 60,
+   "start": "2026-11-02",
+   "unit": "week"
+  },
+  {
+   "id": "k3",
+   "active": false,
+   "bikeId": "bike-a",
+   "contact": "",
+   "deposit": 0,
+   "end": "",
+   "info": "Du học sinh",
+   "name": "Sample Customer",
+   "note": "Đang về nước, xe để lại",
+   "rate": 55,
+   "start": "2026-09-07",
+   "unit": "week"
+  },
+  {
+   "id": "k4",
+   "active": false,
+   "bikeId": "bike-a",
+   "contact": "",
+   "deposit": 0,
+   "end": "",
+   "info": "Giao hàng",
+   "name": "Khách mẫu Châu",
+   "note": "Thuê theo ngày khi có xe trống",
+   "rate": 10,
+   "start": "",
+   "unit": "day"
+  }
+ ],
+ "charges": [
+  {
+   "id": "k1-1",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-10-05",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-2",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-10-12",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-3",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-10-19",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-4",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-10-26",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-5",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-11-02",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-6",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-11-09",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-7",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-11-16",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-8",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-11-23",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-9",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-11-30",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-10",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-12-07",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k1-11",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-12-14",
+   "amount": 60,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k1-12",
+   "customerId": "k1",
+   "bikeId": "bike-b",
+   "date": "2026-12-21",
+   "amount": 60,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k2-1",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-11-02",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k2-2",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-11-09",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k2-3",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-11-16",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k2-4",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-11-23",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k2-5",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-11-30",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k2-6",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-12-07",
+   "amount": 60,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k2-7",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-12-14",
+   "amount": 60,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k2-8",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-12-21",
+   "amount": 60,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k2-9",
+   "customerId": "k2",
+   "bikeId": "bike-c",
+   "date": "2026-12-28",
+   "amount": 60,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k3-1",
+   "customerId": "k3",
+   "bikeId": "bike-a",
+   "date": "2026-09-07",
+   "amount": 55,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k3-2",
+   "customerId": "k3",
+   "bikeId": "bike-a",
+   "date": "2026-09-14",
+   "amount": 55,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k3-3",
+   "customerId": "k3",
+   "bikeId": "bike-a",
+   "date": "2026-09-21",
+   "amount": 55,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k3-4",
+   "customerId": "k3",
+   "bikeId": "bike-a",
+   "date": "2026-09-28",
+   "amount": 55,
+   "paid": true,
+   "note": ""
+  },
+  {
+   "id": "k3-5",
+   "customerId": "k3",
+   "bikeId": "bike-a",
+   "date": "2026-10-05",
+   "amount": 55,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k3-6",
+   "customerId": "k3",
+   "bikeId": "bike-a",
+   "date": "2026-10-12",
+   "amount": 55,
+   "paid": false,
+   "note": ""
+  },
+  {
+   "id": "k4-1",
+   "customerId": "k4",
+   "bikeId": "bike-a",
+   "date": "2026-11-20",
+   "amount": 50,
+   "paid": true,
+   "note": "5 ngày × $10"
+  }
+ ],
+ "orca": [
+  {
+   "id": "k00",
+   "date": "2026-09-01",
+   "n": 0,
+   "amount": 200,
+   "paid": true
+  },
+  {
+   "id": "k01",
+   "date": "2026-09-01",
+   "n": 1,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k02",
+   "date": "2026-09-08",
+   "n": 2,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k03",
+   "date": "2026-09-15",
+   "n": 3,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k04",
+   "date": "2026-09-22",
+   "n": 4,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k05",
+   "date": "2026-09-29",
+   "n": 5,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k06",
+   "date": "2026-10-06",
+   "n": 6,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k07",
+   "date": "2026-10-13",
+   "n": 7,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k08",
+   "date": "2026-10-20",
+   "n": 8,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k09",
+   "date": "2026-10-27",
+   "n": 9,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k10",
+   "date": "2026-11-03",
+   "n": 10,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k11",
+   "date": "2026-11-10",
+   "n": 11,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k12",
+   "date": "2026-11-17",
+   "n": 12,
+   "amount": 45,
+   "paid": true
+  },
+  {
+   "id": "k13",
+   "date": "2026-11-24",
+   "n": 13,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k14",
+   "date": "2026-12-01",
+   "n": 14,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k15",
+   "date": "2026-12-08",
+   "n": 15,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k16",
+   "date": "2026-12-15",
+   "n": 16,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k17",
+   "date": "2026-12-22",
+   "n": 17,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k18",
+   "date": "2026-12-29",
+   "n": 18,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k19",
+   "date": "2027-01-05",
+   "n": 19,
+   "amount": 45,
+   "paid": false
+  },
+  {
+   "id": "k20",
+   "date": "2027-01-12",
+   "n": 20,
+   "amount": 45,
+   "paid": false
+  }
+ ]
+}

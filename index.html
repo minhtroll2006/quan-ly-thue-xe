@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quản lý thuê xe</title>
+<meta name="description" content="Ứng dụng quản lý cho thuê xe đạp điện: danh sách xe, khách thuê, các kỳ tiền thuê đã thu, đang nợ và sắp tới, cùng lịch trả góp một chiếc xe mua theo hình thức rent-to-own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#15181b,#eef0f2);--mut:light-dark(#5d656d,#9aa3ab);--line:light-dark(#e4e7ea,#2a2f34);--card:light-dark(#f6f7f8,#1b1e22);--acc:#f26b1d;--accs:light-dark(#fff1e8,#3a2414);--red:light-dark(#c62828,#ff7a6e);--reds:light-dark(#fdecea,#3b1b19);--ok:light-dark(#2e7d32,#7fd18a);--oks:light-dark(#e9f5ea,#18301b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 0;max-width:1240px;margin:auto;display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+header .t{flex:1}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mut);margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:10px max(4vw,16px) 0;margin-top:14px}
+nav button{flex:none;border:0;background:none;font:inherit;font-weight:700;color:var(--mut);padding:10px 14px;min-height:44px;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--ink);border-color:var(--acc)}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 60px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.stat{background:var(--card);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(24px,3vw,34px);line-height:1.1;white-space:nowrap}
+.stat span{color:var(--mut);font-size:14px}
+.stat.hot{background:var(--reds)}.stat.hot b{color:var(--red)}
+h2{font-size:22px;margin:28px 0 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg)}
+.card h3{margin:0;font-size:19px}
+.meta{color:var(--mut);font-size:14px;margin:2px 0 10px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row .d{width:64px;font-weight:700;white-space:nowrap}
+.row .a{width:84px;text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .n{flex:1;color:var(--mut);font-size:14px}
+.chip{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.chip.paid{background:var(--oks);color:var(--ok)}.chip.owed{background:var(--reds);color:var(--red)}.chip.up{background:var(--card);color:var(--mut)}
+button.b{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:40px;cursor:pointer}
+button.b:hover{border-color:var(--mut)}
+button.p{background:var(--acc);border-color:var(--acc);color:#fff}
+button.g{border:0;background:none;color:var(--mut);padding:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mut)}
+.kv b{color:var(--ink);white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--accs);color:var(--acc)}
+.tag.free{background:var(--card);color:var(--mut)}
+.owe{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--reds);margin-bottom:10px;flex-wrap:wrap}
+.owe .who{flex:1;font-weight:700}.owe .who small{display:block;font-weight:400;color:var(--mut)}
+.owe .amt{font-size:24px;font-weight:800;color:var(--red);white-space:nowrap}
+.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px;margin:10px 0}
+.cells i{height:26px;border-radius:4px;background:var(--card);border:1px solid var(--line)}
+.cells i.y{background:var(--acc);border-color:var(--acc)}
+.empty{color:var(--mut);padding:18px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.warn{background:var(--accs);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.ovl{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+.ovl.on{display:flex}
+.dlg{background:var(--bg);border-radius:18px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.dlg h3{margin:0 0 14px;font-size:20px}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.muted{color:var(--mut);font-size:14px}
+@media(min-width:700px){.ovl{align-items:center}}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.row .d{width:52px}.row .a{width:70px}.cells i{height:20px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><h1>Quản lý thuê xe</h1>
+  <p class="sub" id="today">Đang tải dữ liệu…</p></div>
+  <div class="acts" style="margin:0">
+    <button class="b" id="exp">Xuất dữ liệu</button>
+    <button class="b" id="imp">Nhập dữ liệu</button>
+    <input type="file" id="impf" accept="application/json,.json" hidden>
+  </div>
+</header>
+<nav id="tabs">
+  <button data-t="tong-quan" class="on">Tổng quan</button>
+  <button data-t="xe">Xe</button>
+  <button data-t="khach">Khách &amp; tiền thuê</button>
+  <button data-t="orca">Trả góp</button>
+</nav>
+<main id="app"></main>
+<div class="ovl" id="ovl"><div class="dlg" id="dlg"></div></div>
+<script>
+{
+const COLS=['bikes','customers','charges','orca'];
+const DEFAULT_META={installmentTitle:'Trả góp xe (phần của bạn)',installmentNote:'Lịch trả góp một chiếc xe mua theo hình thức rent-to-own.'};
+const S={bikes:[],customers:[],charges:[],orca:[],meta:{...DEFAULT_META}};
+let db=null,mode='loading',tab=(location.hash||'#tong-quan').slice(1);
+const pad=n=>String(n).padStart(2,'0');
+const ld=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const TODAY=ld(new Date());
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ld(d)};
+const dm=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
+const dmy=s=>s?dm(s)+'/'+s.slice(0,4):'';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(+n||0).toLocaleString('en-US',{minimumFractionDigits:(+n%1)?2:0,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const st=c=>c.paid?'paid':(c.date<=TODAY?'owed':'up');
+const STL={paid:'Đã thu',owed:'Đang nợ',up:'Sắp tới'};
+const bike=id=>S.bikes.find(b=>b.id===id);
+const cust=id=>S.customers.find(c=>c.id===id);
+const sum=a=>a.reduce((t,c)=>t+(+c.amount||0),0);
+const byDate=(a,b)=>(a.date||'').localeCompare(b.date||'');
+
+/* storage: Claude shared db when opened as a Claude artifact, this browser's localStorage otherwise.
+   On first run in a browser, starting data is read from data.json next to this page. */
+const LK='thuexe-local-v1';
+function applyData(j){COLS.forEach(c=>S[c]=Array.isArray(j[c])?j[c]:[]);S.meta={...DEFAULT_META,...(j.meta||{})}}
+function loadLocal(){try{const raw=localStorage.getItem(LK);if(!raw)return false;applyData(JSON.parse(raw));return true}catch(e){return false}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+async function put(col,obj){
+  const {id,...data}=obj;
+  if(db){try{await db.doc(col+'/'+id).set(data)}catch(e){flash('Không lưu được: '+(e&&e.message||e))}}
+  else{const a=S[col],i=a.findIndex(x=>x.id===id);if(i<0)a.push(obj);else a[i]=obj;saveLocal();render()}
+}
+async function del(col,id){
+  if(db){try{await db.doc(col+'/'+id).delete()}catch(e){flash('Không xoá được: '+(e&&e.message||e))}}
+  else{S[col]=S[col].filter(x=>x.id!==id);saveLocal();render()}
+}
+let msg='';function flash(t){msg=t;render()}
+
+/* views */
+function stats(){
+  const paid=S.charges.filter(c=>c.paid),owed=S.charges.filter(c=>st(c)==='owed');
+  const soon=S.charges.filter(c=>st(c)==='up'&&c.date<=addDays(TODAY,28));
+  const orcaLeft=sum(S.orca.filter(o=>!o.paid));
+  return `<div class="stats">
+  <div class="stat"><span>Đã thu</span><b>${money(sum(paid))}</b><span>${paid.length} kỳ</span></div>
+  <div class="stat ${owed.length?'hot':''}"><span>Khách đang nợ</span><b>${money(sum(owed))}</b><span>${owed.length} kỳ quá hạn</span></div>
+  <div class="stat"><span>Sắp thu (4 tuần)</span><b>${money(sum(soon))}</b><span>${soon.length} kỳ</span></div>
+  <div class="stat"><span>Trả góp còn lại</span><b>${money(orcaLeft)}</b><span>phần của bạn</span></div></div>`;
+}
+function vTong(){
+  const owed=S.charges.filter(c=>st(c)==='owed');
+  const groups={};owed.forEach(c=>(groups[c.customerId]=groups[c.customerId]||[]).push(c));
+  const list=Object.entries(groups).sort((a,b)=>sum(b[1])-sum(a[1])).map(([cid,a])=>{
+    a.sort(byDate);const c=cust(cid);
+    return `<div class="owe"><div class="who">${esc(c?c.name:'Khách đã xoá')}<small>${a.map(x=>dm(x.date)).join(', ')} · ${a.length} kỳ</small></div>
+    <div class="amt">${money(sum(a))}</div><button class="b p" data-act="payall" data-id="${esc(cid)}">Đã thu hết</button></div>`}).join('');
+  const up=S.charges.filter(c=>st(c)==='up').sort(byDate).slice(0,6);
+  const orcaNext=S.orca.filter(o=>!o.paid).sort(byDate)[0];
+  return stats()+`<h2>Cần thu ngay</h2>${list||'<div class="empty">Không ai nợ tiền. Tuyệt!</div>'}
+  <h2>Sắp đến hạn</h2>${up.length?`<div class="card">${up.map(rowCharge).join('')}</div>`:'<div class="empty">Chưa có kỳ nào sắp tới.</div>'}
+  ${orcaNext?`<h2>Trả góp kỳ tới</h2><div class="card"><div class="kv"><span>Kỳ ${esc(orcaNext.n)} · ${dmy(orcaNext.date)}</span><b>${money(orcaNext.amount)}</b></div></div>`:''}
+  <h2>Xe</h2>${S.bikes.length?`<div class="grid">${S.bikes.map(cardBike).join('')}</div>`:'<div class="empty">Chưa có xe nào.</div>'}`;
+}
+function rowCharge(c){
+  const s=st(c),cu=cust(c.customerId),b=bike(c.bikeId);
+  return `<div class="row"><span class="d">${dm(c.date)}</span><span class="n">${esc(cu?cu.name:'')}${b?' · '+esc(b.name):''}${c.note?' · '+esc(c.note):''}</span>
+  <span class="a">${money(c.amount)}</span><span class="chip ${s}">${STL[s]}</span>
+  <button class="b" data-act="toggle" data-id="${esc(c.id)}">${c.paid?'Bỏ đánh dấu':'Đã thu'}</button>
+  <button class="b g" data-act="editCharge" data-id="${esc(c.id)}" aria-label="Sửa">Sửa</button></div>`;
+}
+function renter(b){return S.customers.find(c=>c.active&&c.bikeId===b.id)}
+function cardBike(b){
+  const got=sum(S.charges.filter(c=>c.bikeId===b.id&&c.paid)),price=+b.price||0;
+  const pct=price?Math.min(100,Math.round(got/price*100)):0,r=renter(b);
+  return `<div class="card"><div style="display:flex;gap:10px;align-items:flex-start"><div style="flex:1"><h3>${esc(b.name)}</h3>
+  <p class="meta">${esc(b.kind||'')}${b.buyDate?' · mua '+dmy(b.buyDate):''}${b.rate?' · '+money(b.rate)+'/tuần':''}</p></div>
+  <button class="b g" data-act="editBike" data-id="${esc(b.id)}">Sửa</button></div>
+  ${r?`<span class="tag">Đang cho thuê · ${esc(r.name)}</span>`:`<span class="tag free">${esc(b.status||'Trống')}</span>`}
+  ${b.rentable===false?'':`<div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="kv"><span>Thu được ${money(got)} / giá mua ${money(price)}</span><b>${pct}% hoàn vốn</b></div>`}
+  ${b.note?`<p class="muted" style="margin:8px 0 0">${esc(b.note)}</p>`:''}</div>`;
+}
+function vXe(){return `<h2>Xe của bạn<span class="sp"></span><button class="b p" data-act="addBike">+ Thêm xe</button></h2>
+  ${S.bikes.length?`<div class="grid">${S.bikes.map(cardBike).join('')}</div>`:'<div class="empty">Chưa có xe nào.</div>'}`}
+function vKhach(){
+  const cs=[...S.customers].sort((a,b)=>(b.active?1:0)-(a.active?1:0));
+  return stats()+`<h2>Khách thuê<span class="sp"></span><button class="b p" data-act="addCust">+ Khách mới</button></h2>
+  ${cs.length?`<div class="grid">${cs.map(c=>{
+    const ch=S.charges.filter(x=>x.customerId===c.id).sort(byDate),owed=sum(ch.filter(x=>st(x)==='owed')),b=bike(c.bikeId);
+    return `<div class="card"><div style="display:flex;gap:10px"><div style="flex:1"><h3>${esc(c.name)}</h3>
+    <p class="meta">${esc(c.info||'')}${b?' · '+esc(b.name):''}${c.rate?' · '+money(c.rate)+'/'+(c.unit==='day'?'ngày':'tuần'):''}${c.contact?' · '+esc(c.contact):''}</p></div>
+    <button class="b g" data-act="editCust" data-id="${esc(c.id)}">Sửa</button></div>
+    ${c.active?'<span class="tag">Đang thuê</span>':'<span class="tag free">Không thuê</span>'} ${owed?`<span class="chip owed">Nợ ${money(owed)}</span>`:''}
+    ${c.note?`<p class="muted">${esc(c.note)}</p>`:''}
+    <div style="margin-top:8px">${ch.map(rowCharge).join('')||'<p class="muted">Chưa có kỳ thanh toán nào.</p>'}</div>
+    <div class="acts" style="justify-content:flex-start"><button class="b" data-act="nextCharge" data-id="${esc(c.id)}">+ Kỳ tiếp theo</button>
+    <button class="b g" data-act="addCharge" data-id="${esc(c.id)}">+ Khoản khác</button></div></div>`}).join('')}</div>`:'<div class="empty">Chưa có khách nào.</div>'}`;
+}
+function vOrca(){
+  const o=[...S.orca].sort(byDate),inst=o.filter(x=>x.n>0),done=inst.filter(x=>x.paid).length;
+  const paid=sum(o.filter(x=>x.paid)),left=sum(o.filter(x=>!x.paid)),last=inst.length?Math.max(...inst.map(x=>x.n)):0;
+  return `<h2>${esc(S.meta.installmentTitle)}</h2>
+  <div class="card"><p class="meta" style="margin-top:0">${esc(S.meta.installmentNote)}</p>
+  <div class="cells">${inst.map(x=>`<i class="${x.paid?'y':''}" title="Kỳ ${esc(x.n)}"></i>`).join('')}</div>
+  <div class="kv"><span>${done}/${inst.length} kỳ · đã trả ${money(paid)}</span><b>còn ${money(left)}</b></div></div>
+  <div class="card" style="margin-top:14px">${o.map(x=>{const s=x.paid?'paid':(x.date<=TODAY?'owed':'up');
+    return `<div class="row"><span class="d">${dm(x.date)}</span><span class="n">${x.n?'Kỳ '+esc(x.n):'Tiền cọc'}${x.n&&x.n===last?' (kỳ cuối)':''}</span><span class="a">${money(x.amount)}</span>
+    <span class="chip ${s}">${x.paid?'Đã trả':s==='owed'?'Chưa đánh dấu':'Sắp tới'}</span>
+    <button class="b" data-act="orca" data-id="${esc(x.id)}">${x.paid?'Bỏ đánh dấu':'Đã trả'}</button></div>`}).join('')||'<p class="muted">Chưa có lịch trả góp.</p>'}</div>`;
+}
+const VIEWS={'tong-quan':vTong,xe:vXe,khach:vKhach,orca:vOrca};
+function render(){
+  if(!VIEWS[tab])tab='tong-quan';
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  document.getElementById('today').textContent='Hôm nay '+dmy(TODAY)+(mode==='db'?' · đã lưu trên tài khoản Claude của bạn':mode==='local'?' · đang lưu trên trình duyệt này':' · đang tải…');
+  document.getElementById('app').innerHTML=(msg?`<div class="warn">${esc(msg)}</div>`:'')+VIEWS[tab]();
+}
+
+/* export / import */
+document.getElementById('exp').onclick=()=>{
+  const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='thuexe-'+TODAY+'.json';a.click();URL.revokeObjectURL(a.href);
+};
+const impf=document.getElementById('impf');
+document.getElementById('imp').onclick=()=>impf.click();
+impf.onchange=async()=>{
+  const f=impf.files[0];impf.value='';if(!f)return;
+  try{const j=JSON.parse(await f.text());
+    if(db){for(const c of COLS)for(const x of (j[c]||[]))await put(c,x);flash('Đã nhập dữ liệu.')}
+    else{applyData(j);saveLocal();flash('Đã nhập dữ liệu.')}
+  }catch(e){flash('File không hợp lệ: '+(e&&e.message||e))}
+};
+
+/* form dialog */
+const ovl=document.getElementById('ovl'),dlg=document.getElementById('dlg');
+function form(title,fields,onSave,onDel){
+  dlg.innerHTML=`<h3>${esc(title)}</h3><form id="f">${fields.map(f=>`<label for="f-${f.k}">${esc(f.l)}</label>${
+    f.t==='select'?`<select id="f-${f.k}">${f.o.map(([v,l])=>`<option value="${esc(v)}"${String(f.v??'')===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`
+    :`<input id="f-${f.k}" type="${f.t||'text'}" ${f.t==='number'?'step="0.01" inputmode="decimal"':''} value="${esc(f.v??'')}">`}`).join('')}
+  <div class="acts">${onDel?'<button type="button" class="b" id="f-del" style="margin-right:auto;color:var(--red)">Xoá</button>':''}
+  <button type="button" class="b" id="f-x">Huỷ</button><button class="b p">Lưu</button></div></form>`;
+  ovl.classList.add('on');
+  const close=()=>ovl.classList.remove('on');
+  document.getElementById('f-x').onclick=close;
+  if(onDel){const d=document.getElementById('f-del');d.onclick=()=>{if(d.dataset.sure){onDel();close()}else{d.dataset.sure=1;d.textContent='Bấm lần nữa để xoá'}}}
+  document.getElementById('f').onsubmit=e=>{e.preventDefault();const v={};
+    fields.forEach(f=>{let x=document.getElementById('f-'+f.k).value;if(f.t==='number')x=x===''?0:+x;if(f.bool)x=x==='1';v[f.k]=x});
+    onSave(v);close()};
+  setTimeout(()=>{const i=dlg.querySelector('input,select');if(i)i.focus()},30);
+}
+ovl.addEventListener('click',e=>{if(e.target===ovl)ovl.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ovl.classList.remove('on')});
+const bikeOpts=()=>[['','— Không —'],...S.bikes.map(b=>[b.id,b.name])];
+function bikeForm(b){b=b||{id:'b-'+uid()};
+  form(b.name?'Sửa xe':'Thêm xe',[{k:'name',l:'Tên xe',v:b.name},{k:'kind',l:'Loại',v:b.kind||'Xe đạp điện'},{k:'buyDate',l:'Ngày mua',t:'date',v:b.buyDate},
+   {k:'price',l:'Giá mua ($)',t:'number',v:b.price},{k:'rate',l:'Giá thuê mỗi tuần ($)',t:'number',v:b.rate},{k:'status',l:'Trạng thái khi không có khách',v:b.status||'Trống'},{k:'note',l:'Ghi chú',v:b.note}],
+   v=>put('bikes',{...b,...v}),b.name?()=>del('bikes',b.id):null)}
+function custForm(c){c=c||{id:'k-'+uid(),active:true,unit:'week',start:TODAY};
+  form(c.name?'Sửa khách':'Khách mới',[{k:'name',l:'Tên khách',v:c.name},{k:'info',l:'Quốc tịch / nghề',v:c.info},{k:'contact',l:'Liên hệ (Zalo/WhatsApp)',v:c.contact},
+   {k:'bikeId',l:'Xe thuê',t:'select',o:bikeOpts(),v:c.bikeId},{k:'rate',l:'Giá thuê ($)',t:'number',v:c.rate},{k:'unit',l:'Tính theo',t:'select',o:[['week','Tuần'],['day','Ngày']],v:c.unit},
+   {k:'deposit',l:'Tiền cọc ($)',t:'number',v:c.deposit},{k:'start',l:'Ngày bắt đầu',t:'date',v:c.start},{k:'end',l:'Ngày dự kiến trả xe',t:'date',v:c.end},
+   {k:'active',l:'Đang thuê?',t:'select',bool:1,o:[['1','Có'],['0','Không']],v:c.active?'1':'0'},{k:'note',l:'Ghi chú',v:c.note}],
+   v=>put('customers',{...c,...v}),c.name?()=>{S.charges.filter(x=>x.customerId===c.id).forEach(x=>del('charges',x.id));del('customers',c.id)}:null)}
+function chargeForm(ch){
+  form(S.charges.some(x=>x.id===ch.id)?'Sửa khoản thu':'Thêm khoản thu',[{k:'date',l:'Ngày đến hạn',t:'date',v:ch.date},{k:'amount',l:'Số tiền ($)',t:'number',v:ch.amount},
+   {k:'bikeId',l:'Xe',t:'select',o:bikeOpts(),v:ch.bikeId},{k:'paid',l:'Đã thu?',t:'select',bool:1,o:[['0','Chưa'],['1','Đã thu']],v:ch.paid?'1':'0'},{k:'note',l:'Ghi chú',v:ch.note}],
+   v=>put('charges',{...ch,...v}),S.charges.some(x=>x.id===ch.id)?()=>del('charges',ch.id):null)}
+
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;history.replaceState(null,'','#'+tab);msg='';render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{tab=location.hash.slice(1);render()});
+document.getElementById('app').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const id=b.dataset.id,a=b.dataset.act;
+  if(a==='toggle'){const c=S.charges.find(x=>x.id===id);if(c)put('charges',{...c,paid:!c.paid,paidOn:c.paid?'':TODAY})}
+  if(a==='payall')S.charges.filter(c=>c.customerId===id&&st(c)==='owed').forEach(c=>put('charges',{...c,paid:true,paidOn:TODAY}));
+  if(a==='orca'){const o=S.orca.find(x=>x.id===id);if(o)put('orca',{...o,paid:!o.paid})}
+  if(a==='addBike')bikeForm();
+  if(a==='editBike')bikeForm(bike(id));
+  if(a==='addCust')custForm();
+  if(a==='editCust')custForm(cust(id));
+  if(a==='editCharge')chargeForm(S.charges.find(x=>x.id===id));
+  if(a==='addCharge'){const c=cust(id);chargeForm({id:'c-'+uid(),customerId:id,bikeId:c.bikeId,date:TODAY,amount:c.rate,paid:false})}
+  if(a==='nextCharge'){const c=cust(id),ch=S.charges.filter(x=>x.customerId===id).sort(byDate),last=ch[ch.length-1];
+    const date=last?addDays(last.date,c.unit==='day'?1:7):(c.start||TODAY);
+    put('charges',{id:'c-'+uid(),customerId:id,bikeId:c.bikeId||'',date,amount:+c.rate||0,paid:false,note:''})}
+});
+
+render();
+(async()=>{
+  try{db=window.claude&&await window.claude.use('db')}catch(e){db=null}
+  if(!db){
+    mode='local';
+    if(!loadLocal()){
+      try{const r=await fetch('data.json',{cache:'no-store'});if(r.ok){applyData(await r.json());saveLocal()}}
+      catch(e){msg='Chưa có dữ liệu. Bấm “Nhập dữ liệu” để mở file data.json, hoặc thêm xe và khách mới.'}
+    }
+    render();return;
+  }
+  mode='db';const got={};
+  const t=setTimeout(()=>{if(Object.keys(got).length<COLS.length)flash('Dữ liệu đang tải chậm, vui lòng chờ hoặc mở lại trang.')},10000);
+  COLS.forEach(c=>db.collection(c).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));got[c]=1;if(Object.keys(got).length===COLS.length){clearTimeout(t);if(msg.startsWith('Dữ liệu'))msg=''}render()},
+    err=>flash('Lỗi đọc dữ liệu: '+(err&&err.message||err))));
+})();
+}
+</script>
+</body>
+</html>
